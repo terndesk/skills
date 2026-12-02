@@ -1,6 +1,6 @@
 # Terndesk skills
 
-Agent skills for [Terndesk](https://terndesk.com), the fast email app.
+Agent skills for [Terndesk](https://terndesk.com), the keyboard-first email app with a CLI.
 
 ## tern-mail
 
