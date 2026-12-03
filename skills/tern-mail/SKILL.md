@@ -146,9 +146,18 @@ warning. A mention that could be several people is refused (exit 2) with
 them listed: write `@` and the address of the one meant. One that names nobody written to stays as
 text, with a warning (stderr, `warnings` in `--json`) that may name the closest person; nobody is
 added. `\@` is a plain `@`; an `@` in an address, code (a span or a block), a `>` quote or a link is never
-a mention, nor are group words (`@all`, `@team`, `@here`). `send` that nobody is asked about
-(`--yes`, or no terminal, with Terndesk's question off) is refused whole (exit 2, nothing
-sent) rather than add anyone by a mention; the error names who: add them with `--to`. A mention of someone in Bcc stays text.
+a mention, nor are group words (`@all`, `@team`, `@here`). A mention of someone in Bcc stays text.
+
+A mention of someone you name with `--to` or `--cc`, or whom the reply already goes to, needs
+nothing more: it is sent like any other mail. Someone **only a mention added** must be named too
+before a send nobody is asked about (`--yes`, or no terminal, with Terndesk's question off): `send`
+and `send --draft` refuse it whole (exit 2, nothing sent), and the error says what to do. Check that
+they are whom the user means, then keep the mention and name them: `send` again with `--to <addr>`,
+or, for a saved draft, the `draft --update <draft_id> --to <addr>...` the error gives (`--to` replaces
+the draft's whole To, so it lists everyone in it), then `send --draft` again. Taking the mention out
+of the text doesn't name them. For saved drafts this covers those saved or changed with tern-cli or an
+assistant on this computer. One saved on another computer counts as the user's own and is sent without
+this check: see whom it goes to with `send --draft <draft_id> --dry-run` first.
 
 Text you didn't write yourself (anything taken from an email, or more than a short line) goes
 in on stdin with `--body -`, never inside the command: quotes, `&`, `|`, `%NAME%` or line breaks
