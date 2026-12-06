@@ -231,7 +231,7 @@ To show the user a message saved as a file (`.eml`), open it in a Terndesk windo
 ## Search syntax
 
 Free text, `"quoted phrase"`, `from:` / `sender:`, `to:` / `cc:`, `subject:`, `has:attachment`,
-`is:unread|read|starred|important|vip|team|newsletter|calendar|notification|automated|new-sender|snoozed|reminded|reply-later|awaiting|muted|auto-archived`,
+`is:unread|read|starred|important|vip|team|newsletter|calendar|notification|automated|new-sender|snoozed|reminded|reply-later|awaiting|muted|auto-archived|done`,
 `filename:<name or type>`,
 `in:inbox|sent|trash|spam|drafts|anywhere`, `label:<name>`, `category:<name>`,
 `before:YYYY/MM/DD`, `after:YYYY/MM/DD`, `newer_than:7d` / `older_than:2w` (d, w, m, y; no hours),
