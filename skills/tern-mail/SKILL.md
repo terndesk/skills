@@ -212,6 +212,15 @@ go as they are. `send` and `draft` refuse `--reply`, `--from`,
 tell them, and don't look for a way around it. Exit code 1 with "Terndesk isn't running" means
 they need to open the app.
 
+A reply goes where the message's Reply-To asks. When that isn't the sender's own address, `send`
+refuses it (exit 2) and names the address. A contact form looks like this: the message comes from
+the form's address and the person who filled it in is in Reply-To. Check with the user, or from the
+message, that this is who they mean to answer, then add `--confirm-recipient <that address>` to
+`send --reply`, `send --draft` or `draft --reply`, once per address (on `draft`, it holds until the
+draft's recipients change). `--dry-run` shows where the reply goes and what to add. A wrong or partial
+address is refused, and it never counts for a message Terndesk warns about: then the user checks it
+in Terndesk, and nothing tern-cli does sends that reply, from a draft either (the user's own included).
+
 To reply with a file, add `--attach <file>` (repeat for more, 25 MB in all) to `draft --reply` or
 `send --reply`: the reply stays in its conversation. Don't start a new message for it. Hidden
 files, keys, saved passwords and other programs' data are refused (exit 3): a draft never takes
