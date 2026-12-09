@@ -130,9 +130,21 @@ tern-cli saved): `--to`, `--cc`, `--bcc` and `--subject` still work. A draft ope
 Terndesk is refused (exit 1): tell the user to finish or close it there.
 
 `--body` is Markdown: `**bold**`, `*italic*`, `` `code` ``, ```` ``` ```` code blocks, `- ` and `1. `
-lists, `> ` quotes and `[text](https://…)` links arrive formatted, one line of the body per line
-of the mail and a blank line between paragraphs (no headings, tables or images). Code is shown
-exactly as written. The plain-text part of the mail is the body as you wrote it. `--format text`
+lists (indent an item two spaces to nest it; `- [ ] ` and `- [x] ` are tasks, shown ☐ and ☑),
+`# `, `## ` and `### ` headings (deeper ones are `###`), `> ` quotes, `[text](https://…)` links,
+pipe tables and `---` rules (a line of its own after a blank line) arrive formatted, one line of
+the body per line of the mail and a blank line between paragraphs. No images or footnotes; HTML
+is shown as text. Code is shown exactly as
+written. A table is a header row, a `---` row (`:--`, `--:`, `:-:` align a column) and its rows;
+write `\|` for a `|` in a cell (cells past the header's width go into the row's last one):
+
+```
+| Item | Qty | Price |
+|:-----|:---:|------:|
+| Tea  |  2  |  3.50 |
+```
+
+The plain-text part of the mail is the body as you wrote it. `--format text`
 sends plain text only: use it for a pasted log, aligned columns or other text that isn't
 Markdown. Every link shows where it goes after its text, `[the docs](https://docs.test/a)` as
 "the docs (docs.test)", a bare address and a `mailto:` (every address it writes to) too. If a note says the formatting couldn't be kept, the mail went as plain text.
