@@ -83,6 +83,8 @@ cd "$(mktemp -d)" && tern-cli attachment 18c2f0a9d1e4b7d1 0  # save attachment #
 tern-cli attachment 18c2f0a9d1e4b7d1 0 -o "$(mktemp -d)/scan.pdf"  # or under a name of your own, in a folder of its own
 tern-cli count is:unread in:inbox             # just the number
 tern-cli accounts                             # mailboxes and when each last synced
+tern-cli review --json                        # top senders, mail waiting on others, mail that might need a reply, this week
+tern-cli review owed --days 7                 # one part: conversations unanswered for over a week
 ```
 
 ## Changing mail
