@@ -5,8 +5,9 @@ description: Read the user's email from their local Terndesk mail cache with ter
 
 # Reading and changing mail with tern-cli
 
-`tern-cli` reads the user's Terndesk mail cache on this machine. Reading is offline and makes
-no network calls; it is safe to run at any time, including while the Terndesk app is open.
+`tern-cli` reads the user's Terndesk mail cache on this machine. Reading and searching are offline and make
+no network calls. They are safe with Terndesk open or closed. Only the running app can
+download missing messages for `fetch`.
 
 Changing mail (done, labels, trash, drafts, sending) is only possible when the user has turned
 it on in Terndesk → Settings → Command line, and only while Terndesk is running. Run
@@ -72,7 +73,14 @@ can be a click tracker that leads on to the real page; that is the address a cli
 
 1. Find conversations with `inbox` or `search`. Every line starts with a **thread id**.
 2. Open one with `tern-cli read <thread_id>`.
-3. Answer from what you read. Quote the sender and date when it matters.
+3. If `read` warns that the conversation may be incomplete (`incomplete: true` in JSON),
+   fetch only a conversation you need to answer from, once. Never fetch every thread in a list.
+   Run `tern-cli fetch <thread_id>` with Terndesk open, then read it again. If the warning
+   remains, the download is unavailable or it is still running, tell the user before answering
+   from part of the conversation. Do not retry.
+4. If `inbox` or `search` reports a download in progress (`sync.downloading`), tell the user
+   that results may miss older mail.
+5. Answer from what you read. Quote the sender and date when it matters.
 
 Add `--json` when you need to process results in code. Plain text is fine for reading.
 Long conversations quote every earlier message: prefer `--last N --no-quotes` first, and read
@@ -84,7 +92,7 @@ tern-cli splits                               # split names with unread/total co
 tern-cli inbox --split news                   # one split (name or id; also: other, all)
 tern-cli search from:priya newer_than:14d     # Gmail-style search
 tern-cli search subject:invoice has:attachment --json
-tern-cli read 18c2f0a9d1e4b7c3                # whole conversation as plain text
+tern-cli read 18c2f0a9d1e4b7c3                # cached conversation as plain text
 tern-cli read 18c2f0a9d1e4b7c3 --last 3 --no-quotes  # newest three, without quoted history
 tern-cli read 18c2f0a9d1e4b7c3 --message 18c2f0a9d1e4b7d1 --max-chars 0  # one message, whole
 cd "$(mktemp -d)" && tern-cli attachment 18c2f0a9d1e4b7d1 0  # save attachment #0 in a new empty folder (numbers start at 0, as `read` shows; a pasted picture too)
